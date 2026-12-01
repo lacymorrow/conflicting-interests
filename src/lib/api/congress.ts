@@ -37,18 +37,10 @@ interface CongressResponse<T> {
 export class CongressAPI {
   private static instance: CongressAPI;
   private baseUrl = 'https://api.congress.gov/v3';
-  private headers: HeadersInit;
-  private responseCache = new Map<string, any>();
+  private responseCache = new Map<string, unknown>();
 
-  private constructor() {
-    if (!process.env.NEXT_PUBLIC_CONGRESS_API_KEY) {
-      throw new Error('NEXT_PUBLIC_CONGRESS_API_KEY is required');
-    }
-    
-    this.headers = {
-      'X-API-Key': process.env.NEXT_PUBLIC_CONGRESS_API_KEY,
-    };
-  }
+  // Runs in the browser, so it holds no key: /api/congress adds it server-side.
+  private constructor() {}
 
   public static getInstance(): CongressAPI {
     if (!CongressAPI.instance) {
@@ -65,7 +57,7 @@ export class CongressAPI {
     
     const cached = this.responseCache.get(cacheKey);
     if (cached) {
-      return cached;
+      return cached as T;
     }
     
     const response = await fetch(`/api/congress?endpoint=${encodeURIComponent(basePath)}${queryString ? `&${queryString}` : ''}`, {
@@ -103,8 +95,8 @@ export class CongressAPI {
     return response.bill;
   }
 
-  async getMemberVotes(bioguideId: string): Promise<any[]> {
-    const response = await this.fetch<{ votes: any[] }>(`/member/${bioguideId}/votes?format=json&limit=100`);
+  async getMemberVotes(bioguideId: string): Promise<unknown[]> {
+    const response = await this.fetch<{ votes: unknown[] }>(`/member/${bioguideId}/votes?format=json&limit=100`);
     return response.votes;
   }
 }

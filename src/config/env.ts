@@ -1,15 +1,15 @@
 export const config = {
   api: {
     propublica: {
-      key: process.env.NEXT_PUBLIC_PROPUBLICA_API_KEY,
+      key: process.env.PROPUBLICA_API_KEY,
       required: true,
     },
     opensecrets: {
-      key: process.env.NEXT_PUBLIC_OPENSECRETS_API_KEY,
+      key: process.env.OPENSECRETS_API_KEY,
       required: true,
     },
     fec: {
-      key: process.env.NEXT_PUBLIC_FEC_API_KEY,
+      key: process.env.FEC_API_KEY,
       required: true,
     },
   },
@@ -20,7 +20,7 @@ export const config = {
   },
   urls: {
     propublicaApi: 'https://api.propublica.org/congress/v1',
-    openSecretsApi: 'http://www.opensecrets.org/api',
+    openSecretsApi: 'https://www.opensecrets.org/api',
     fecApi: 'https://api.open.fec.gov/v1',
   },
 } as const;

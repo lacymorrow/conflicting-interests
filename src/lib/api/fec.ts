@@ -1,4 +1,5 @@
-const FEC_API_KEY = process.env.NEXT_PUBLIC_FEC_API_KEY;
+import { requireFecApiKey } from './fec-key';
+
 const BASE_URL = 'https://api.open.fec.gov/v1';
 
 export interface CommitteeContribution {
@@ -23,12 +24,11 @@ export interface IndependentExpenditure {
 
 class FECAPI {
   private async fetch(endpoint: string, params: Record<string, string> = {}) {
-    const queryParams = new URLSearchParams({
-      api_key: FEC_API_KEY || '',
-      ...params,
-    });
+    const queryParams = new URLSearchParams(params);
 
-    const response = await fetch(`${BASE_URL}${endpoint}?${queryParams}`);
+    const response = await fetch(`${BASE_URL}${endpoint}?${queryParams}`, {
+      headers: { 'X-Api-Key': requireFecApiKey() },
+    });
 
     if (!response.ok) {
       throw new Error(`FEC API Error: ${response.statusText}`);

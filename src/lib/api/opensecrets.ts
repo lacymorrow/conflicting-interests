@@ -1,5 +1,5 @@
-const OPENSECRETS_API_KEY = process.env.NEXT_PUBLIC_OPENSECRETS_API_KEY;
-const BASE_URL = 'http://www.opensecrets.org/api';
+const OPENSECRETS_API_KEY = process.env.OPENSECRETS_API_KEY;
+const BASE_URL = 'https://www.opensecrets.org/api';
 
 export interface CandidateContribution {
   contributor_name: string;
