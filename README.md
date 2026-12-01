@@ -44,7 +44,7 @@ npm install
 ```
 DATABASE_URL=your_postgres_database_url
 CONGRESS_API_KEY=your_congress_api_key
-NEXT_PUBLIC_FEC_API_KEY=your_fec_api_key
+FEC_API_KEY=your_fec_api_key
 ```
 
 4. Set up the database:
@@ -93,7 +93,7 @@ The application uses the Congress.gov API to fetch legislative data. You'll need
 
 - `DATABASE_URL`: PostgreSQL database connection string
 - `CONGRESS_API_KEY`: API key for Congress.gov API
-- `NEXT_PUBLIC_FEC_API_KEY`: API key for FEC API
+- `FEC_API_KEY`: API key for FEC API
 
 ## Project Structure
 

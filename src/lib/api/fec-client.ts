@@ -1,4 +1,5 @@
-const FEC_API_KEY = 'tfhEmquaEKXflU4xjA8mHjGTMKssTloO3JQrSBmf';
+import { requireFecApiKey } from './fec-key';
+
 const BASE_URL = 'https://api.open.fec.gov/v1';
 
 export interface Candidate {
@@ -58,6 +59,9 @@ let lastRequestTime = 0;
 
 class FECClient {
   private async fetch<T>(endpoint: string, params: Record<string, string | number | boolean> = {}) {
+    // Read at call time, before the retry loop: scripts load .env after their imports.
+    const apiKey = requireFecApiKey();
+
     // Implement rate limiting
     const now = Date.now();
     const timeSinceLastRequest = now - lastRequestTime;
@@ -70,14 +74,13 @@ class FECClient {
     let lastError: Error | null = null;
     for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
       try {
-        const queryParams = new URLSearchParams({
-          api_key: FEC_API_KEY,
-          ...Object.fromEntries(
-            Object.entries(params).map(([key, value]) => [key, String(value)])
-          ),
-        });
+        const queryParams = new URLSearchParams(
+          Object.entries(params).map(([key, value]) => [key, String(value)])
+        );
 
-        const response = await fetch(`${BASE_URL}${endpoint}?${queryParams}`);
+        const response = await fetch(`${BASE_URL}${endpoint}?${queryParams}`, {
+          headers: { 'X-Api-Key': apiKey },
+        });
 
         if (response.status === 429) { // Too Many Requests
           const retryAfter = parseInt(response.headers.get('retry-after') || '60');

@@ -20,9 +20,15 @@ export async function GET(req: NextRequest) {
     const apiUrl = `https://api.congress.gov/v3${endpoint}${queryParams ? `?${queryParams}` : ''}`;
     console.log('Fetching from Congress API:', apiUrl);
     
+    const apiKey = process.env.CONGRESS_API_KEY;
+    if (!apiKey) {
+      console.error('CONGRESS_API_KEY is not set');
+      return NextResponse.json({ error: 'CONGRESS_API_KEY is not set' }, { status: 500 });
+    }
+
     const response = await fetch(apiUrl, {
       headers: {
-        'X-API-Key': process.env.NEXT_PUBLIC_CONGRESS_API_KEY!,
+        'X-API-Key': apiKey,
         'Accept': 'application/json',
       },
     });
