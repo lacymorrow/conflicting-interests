@@ -3,7 +3,7 @@ import { usePoliticalData } from "@/hooks/use-political-data";
 import { AlertTriangle } from "lucide-react";
 
 interface DashboardProps {
-  politicianId: string;
+  politicianId?: string;
 }
 
 export function VisualizationDashboard({ politicianId }: DashboardProps) {

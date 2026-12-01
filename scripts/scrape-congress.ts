@@ -8,7 +8,7 @@ const prisma = new PrismaClient();
 async function scrapeHouseMembers() {
   console.log('Scraping House members...');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox']
   });
   const page = await browser.newPage();
@@ -63,7 +63,7 @@ async function scrapeHouseMembers() {
 async function scrapeSenateMembers() {
   console.log('Scraping Senate members...');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox']
   });
   const page = await browser.newPage();
@@ -274,7 +274,7 @@ async function scrapeBills() {
             try {
               let firstName = '', lastName = '';
               if (sponsor.name.includes(',')) {
-                [lastName, firstName] = sponsor.name.split(',').map(s => s.trim());
+                [lastName, firstName] = sponsor.name.split(',').map((s: string) => s.trim());
               } else {
                 const nameParts = sponsor.name.trim().split(' ');
                 lastName = nameParts.pop() || '';

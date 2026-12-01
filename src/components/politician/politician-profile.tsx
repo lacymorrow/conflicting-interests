@@ -11,7 +11,7 @@ interface Politician {
   lastName: string;
   party: string;
   state: string;
-  district?: string;
+  district?: string | null;
   _count: {
     votes: number;
     contributions: number;
