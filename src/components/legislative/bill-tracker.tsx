@@ -204,7 +204,7 @@ export function BillTracker({ keywords = DEFAULT_KEYWORDS, politicianId }: BillT
 
   // Memoize conflict analysis to prevent recalculation
   const conflictAnalysis = useMemo(() => {
-    const analysis = new Map();
+    const analysis = new Map<string, ConflictAnalysis>();
     conflictBills.forEach(bill => {
       analysis.set(`${bill.congress}-${bill.type}${bill.number}`, analyzeBillConflicts(bill));
     });
@@ -430,6 +430,7 @@ export function BillTracker({ keywords = DEFAULT_KEYWORDS, politicianId }: BillT
             {conflictBills.length > 0 ? (
               conflictBills.map(bill => {
                 const conflict = conflictAnalysis.get(`${bill.congress}-${bill.type}${bill.number}`);
+                if (!conflict) return null;
                 const mainSponsor = bill.sponsors?.[0];
                 return (
                   <Card key={`${bill.congress}-${bill.type}${bill.number}`}>

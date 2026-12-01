@@ -14,7 +14,7 @@ import Link from 'next/link';
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState([]);
+  const [searchResults, setSearchResults] = useState<Awaited<ReturnType<typeof searchPoliticians>>>([]);
 
   const handleSearch = useCallback(async (query: string) => {
     if (!query) {

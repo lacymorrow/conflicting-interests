@@ -3,6 +3,11 @@ import { fecAPI } from '../src/lib/api/fec';
 
 const prisma = new PrismaClient();
 
+interface FecSearchResult {
+  candidate_id: string;
+  principal_committees?: Array<{ committee_id: string }>;
+}
+
 async function main() {
   console.log('Starting financial data scraping...');
 
@@ -61,9 +66,9 @@ async function main() {
       );
       
       const candidateCommittees = searchResults
-        .filter(result => result.candidate_id === politician.fecCandidateId)
-        .map(result => result.principal_committees?.[0]?.committee_id)
-        .filter(Boolean);
+        .filter((result: FecSearchResult) => result.candidate_id === politician.fecCandidateId)
+        .map((result: FecSearchResult) => result.principal_committees?.[0]?.committee_id)
+        .filter((id: string | undefined): id is string => Boolean(id));
 
       // Get committee contributions
       for (const committeeId of candidateCommittees) {

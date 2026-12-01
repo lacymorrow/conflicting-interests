@@ -94,7 +94,7 @@ async function syncPoliticianData(name: string) {
     console.log('Creating expenditure:', {
       politicianId: politician.id,
       amount: expenditure.expenditure_amount || 0,
-      date: new Date(expenditure.expenditure_date || expenditure.disbursement_dt),
+      date: new Date(expenditure.expenditure_date || expenditure.disbursement_dt || ''),
       industry: expenditure.purpose || 'Independent Expenditure',
       type: expenditure.committee?.committee_type_full || 'PAC',
       source: expenditure.committee?.name || expenditure.payee_name || 'Unknown'
@@ -105,7 +105,7 @@ async function syncPoliticianData(name: string) {
         data: {
           politicianId: politician.id,
           amount: expenditure.expenditure_amount || 0,
-          date: new Date(expenditure.expenditure_date || expenditure.disbursement_dt),
+          date: new Date(expenditure.expenditure_date || expenditure.disbursement_dt || ''),
           industry: expenditure.purpose || 'Independent Expenditure',
           type: expenditure.committee?.committee_type_full || 'PAC',
           source: expenditure.committee?.name || expenditure.payee_name || 'Unknown'

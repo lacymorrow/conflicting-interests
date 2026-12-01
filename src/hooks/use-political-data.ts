@@ -42,6 +42,8 @@ interface Expenditure {
   source: string;
   industry: string;
   type: string;
+  // Rendered by VisualizationDashboard, but not a column on the Expenditure model.
+  recipient?: string;
 }
 
 interface FinancialReport {

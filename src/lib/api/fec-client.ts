@@ -29,6 +29,7 @@ export interface Contribution {
   contribution_receipt_date: string;
   memo_text: string | null;
   report_year: number;
+  entity_type?: string;
 }
 
 export interface IndependentExpenditure {
@@ -40,6 +41,14 @@ export interface IndependentExpenditure {
   expenditure_amount: number;
   expenditure_date: string;
   purpose_description: string;
+  // Read by src/scripts/sync-fec-data.ts as fallbacks. All optional.
+  disbursement_dt?: string;
+  payee_name?: string;
+  purpose?: string;
+  committee?: {
+    name?: string;
+    committee_type_full?: string;
+  };
 }
 
 // Rate limiting and retry configuration
@@ -48,7 +57,7 @@ const MAX_RETRIES = 3;
 let lastRequestTime = 0;
 
 class FECClient {
-  private async fetch<T>(endpoint: string, params: Record<string, string | number> = {}) {
+  private async fetch<T>(endpoint: string, params: Record<string, string | number | boolean> = {}) {
     // Implement rate limiting
     const now = Date.now();
     const timeSinceLastRequest = now - lastRequestTime;
@@ -197,7 +206,7 @@ class FECClient {
       )
     );
 
-    const conflicts = [];
+    const conflicts: Array<Record<string, string | number>> = [];
 
     // Analyze large contributions
     contributions.flat().forEach(contribution => {

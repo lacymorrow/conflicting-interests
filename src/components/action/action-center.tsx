@@ -55,7 +55,7 @@ export function ActionCenter() {
   const [newCampaign, setNewCampaign] = useState({
     title: '',
     description: '',
-    type: 'local',
+    type: 'local' as Campaign['type'],
     location: '',
     date: '',
   });
